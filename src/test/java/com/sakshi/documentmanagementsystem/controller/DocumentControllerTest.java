@@ -44,23 +44,45 @@ class DocumentControllerTest {
 //                .andExpect(status().isCreated());
 //    }
 
-@Test
-void loginUser_shouldReturnJwtToken() throws Exception {
+    @Test
+    void loginUser_shouldReturnJwtToken() throws Exception {
 
-    String requestBody = """
+        String username = "loginuser" +
+                java.util.UUID.randomUUID().toString()
+                        .replace("-", "").substring(0, 8);
+
+        String email = username + "@example.com";
+
+        // First register the user
+        String registerBody = """
             {
-                "username": "integrationuser03",
+                "username": "%s",
+                "email": "%s",
                 "password": "Test@123"
             }
-            """;
+            """.formatted(username, email);
 
-    mockMvc.perform(post("/api/auth/login")
-                    .contentType(MediaType.APPLICATION_JSON)
-                    .content(requestBody))
-            .andExpect(status().isOk())
-            .andExpect(jsonPath("$.token").exists())
-            .andExpect(jsonPath("$.token").isNotEmpty());
-}
+        mockMvc.perform(post("/api/auth/register")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(registerBody))
+                .andExpect(status().isCreated());
+
+        // Now login with the registered user
+        String loginBody = """
+            {
+                "username": "%s",
+                "password": "Test@123"
+            }
+            """.formatted(username);
+
+        mockMvc.perform(post("/api/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(loginBody))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.token").exists())
+                .andExpect(jsonPath("$.token").isNotEmpty());
+    }
+
     @Test
     void uploadDocument_shouldUploadSuccessfully() throws Exception {
 
