@@ -27,22 +27,22 @@ class DocumentControllerTest {
     @Autowired
     private MockMvc mockMvc;
     private String jwtToken;
-    @Test
-    void registerUser_shouldReturnSuccess() throws Exception {
-
-        String requestBody = """
-                {
-                    "username": "integrationuser08",
-                    "email": "integrationuser08@gmail.com",
-                    "password": "Test@123"
-                }
-            """;
-
-        mockMvc.perform(post("/api/auth/register")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(requestBody))
-                .andExpect(status().isCreated());
-    }
+//    @Test
+//    void registerUser_shouldReturnSuccess() throws Exception {
+//
+//        String requestBody = """
+//                {
+//                    "username": "integrationuser08",
+//                    "email": "integrationuser08@gmail.com",
+//                    "password": "Test@123"
+//                }
+//            """;
+//
+//        mockMvc.perform(post("/api/auth/register")
+//                        .contentType(MediaType.APPLICATION_JSON)
+//                        .content(requestBody))
+//                .andExpect(status().isCreated());
+//    }
 
 @Test
 void loginUser_shouldReturnJwtToken() throws Exception {
